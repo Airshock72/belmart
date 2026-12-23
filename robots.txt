@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://airshock72.github.io/belmart/sitemap.xml
