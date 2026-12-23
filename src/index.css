@@ -1,0 +1,7 @@
+@import "tailwindcss";
+/* Onest has no Georgian letters: Noto Sans Georgian covers them. The browser downloads only the scripts a page uses. */
+@import "@fontsource-variable/onest/index.css";
+@import "@fontsource-variable/noto-sans-georgian/index.css";
+@import "./assets/styles/theme.css";
+@import "./assets/styles/components.css";
+@import "./assets/styles/sections.css";

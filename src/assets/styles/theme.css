@@ -1,0 +1,168 @@
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-tag-muted: #55685c;
+}
+
+@theme {
+  --font-sans: 'Onest Variable', 'Noto Sans Georgian Variable', system-ui, sans-serif;
+
+  --text-hero: clamp(2.5rem, 1.3rem + 4.9vw, 5.5rem);
+  --text-hero--line-height: 1;
+  --text-section: clamp(2.125rem, 1.5rem + 2.6vw, 3.75rem);
+  --text-section--line-height: 1.06;
+  --text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --text-lead--line-height: 1.6;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Brand: lime from the Belmart sign, cornflower from the national flower of Belarus, pine for ink. */
+  --lime: #8cc63f;
+  --pine: #10281b;
+  --cornflower: #4a62d8;
+  --led: #b9f56a;
+
+  --ground: #eef3ef;
+  --surface: #ffffff;
+  --ink: #10281b;
+  --ink-muted: #4a5f53;
+  --line: rgba(16, 40, 27, 0.16);
+  --solid: #10281b;
+  --solid-ink: #ffffff;
+  --leaf: #3b6d10;
+  --land: #ffffff;
+
+  /* The light under a shelf: a white core, a lime halo. */
+  --led-core: #f6ffe6;
+  --led-glow: 0 0 4px 1px var(--lime), 0 6px 22px 2px rgba(140, 198, 63, 0.75), 0 18px 60px 8px rgba(140, 198, 63, 0.4);
+
+  --header-height: 72px;
+  --gutter: 20px;
+  --container: 1200px;
+  --upright: 0px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ground: #0b1a13;
+  --surface: #13271d;
+  --ink: #eaf4ec;
+  --ink-muted: #a3b8aa;
+  --line: rgba(234, 244, 236, 0.17);
+  --solid: #8cc63f;
+  --solid-ink: #10281b;
+  --leaf: #b4e36f;
+  --cornflower: #8b9dff;
+  --led-glow: 0 0 5px 1px var(--led), 0 4px 26px 4px rgba(160, 230, 70, 0.75), 0 14px 90px 16px rgba(140, 198, 63, 0.5);
+}
+
+/* Georgian words run longer and the letters sit taller. */
+:root:lang(ka) {
+  --text-hero: clamp(2.125rem, 1.1rem + 4vw, 4.5rem);
+  --text-hero--line-height: 1.16;
+  --text-section: clamp(1.875rem, 1.35rem + 2.1vw, 3.125rem);
+  --text-section--line-height: 1.2;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --upright: 14px;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility section-y {
+  padding-block: clamp(80px, 9vw, 140px);
+}
+
+@layer base {
+  /* No browser scrollbars: the lit posts at the window edges show the progress. */
+  * {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  html {
+    background: var(--ground);
+    font-family: var(--font-sans);
+  }
+
+  html.is-locked {
+    overflow: hidden;
+  }
+
+  body {
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  :is(h1, h2, h3):lang(ka) {
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  section[id] {
+    scroll-margin-top: calc(var(--header-height) - 32px);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--cornflower);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--lime);
+    color: var(--pine);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

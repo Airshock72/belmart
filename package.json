@@ -1,0 +1,46 @@
+{
+  "name": "belmart",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode development --host",
+    "build": "tsc -b && vite build && node build/prerender.ts production",
+    "build:github": "tsc -b && vite build --mode github && node build/prerender.ts github",
+    "deploy": "npm run build:github && node build/deploy.ts",
+    "lint": "eslint .",
+    "preview": "vite preview --mode github",
+    "check-all": "eslint . && tsc -b --pretty false"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-georgian": "^5.3.2",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.66.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.15.1",
+    "lenis": "^1.3.30",
+    "@fontsource-variable/onest": "^5.2.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@typescript-eslint/eslint-plugin": "^8.60.0",
+    "@typescript-eslint/parser": "^8.60.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.4.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.14",
+    "sharp": "^0.35.6",
+    "playwright-core": "^1.65.2"
+  }
+}
